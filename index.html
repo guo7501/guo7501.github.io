@@ -1,6 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Google Analytics (GA4). Loads only on the live site, so local previews are not counted. -->
+<script>
+(function () {
+  var h = location.hostname;
+  if (!/(^|\.)cooperguo\.com$|^guo7501\.github\.io$/.test(h)) return;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-BRDYW8BHW0';
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-BRDYW8BHW0');
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zipeng (Cooper) Guo</title>
@@ -630,6 +645,7 @@ h3{margin:0 0 10px;font-stretch:112%;font-weight:600;font-size:22px;line-height:
 .tpc-btn:hover em{background:color-mix(in srgb,var(--paper) 18%,transparent)}
 @media (max-width:720px){.tport-card{grid-template-columns:auto 1fr;padding:20px}.tpc-btn{grid-column:1 / -1;justify-self:start}}
 @media (max-width:420px){.tport-card{grid-template-columns:1fr}.tpc-ico{width:46px;height:46px}}
+.foot-note{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--soft);opacity:.85}
 </style>
 </head>
 <body>
@@ -887,6 +903,7 @@ h3{margin:0 0 10px;font-stretch:112%;font-weight:600;font-size:22px;line-height:
         </ul>
       </div>
       <div class="foot"><span>© 2026 Zipeng (Cooper) Guo</span><span>Updated November 2026</span></div>
+      <p class="foot-note">This site uses Google Analytics to count visits.</p>
     </div>
   </div>
 </footer>
