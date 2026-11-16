@@ -1,15 +1,11 @@
 # guo7501.github.io
 
-Personal academic website of Zipeng (Cooper) Guo. Plain HTML, no build step. Live at https://cooperguo.com.
+Personal academic website of Zipeng (Cooper) Guo. Plain HTML, no build step. Live at https://guo7501.github.io.
 
-## Custom domain
-- `CNAME` holds `cooperguo.com`. Keep this file in every upload; without it GitHub Pages drops the custom domain and the site falls back to guo7501.github.io.
-- DNS is at Porkbun: four A records for `cooperguo.com` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a CNAME `www` → `guo7501.github.io`.
-
-## Analytics
-- Google Analytics 4, measurement ID `G-BRDYW8BHW0`, in the first script inside `<head>` of `index.html`.
-- The tag runs only on cooperguo.com, www.cooperguo.com and guo7501.github.io, so opening the file locally is not counted.
-- The footer line "This site uses Google Analytics to count visits." (`.foot-note`) tells visitors about it.
+## Custom domain (paused)
+- The site is served at https://guo7501.github.io for now. The custom domain cooperguo.com was registered on Nov 15, 2026 and is paused because some campus networks block domains registered within the last month.
+- Plan: switch to cooperguo.com after mid-December 2026. Steps: Repo Settings → Pages → Custom domain → `cooperguo.com` → Save, wait for the certificate, tick Enforce HTTPS, then upload the cooperguo.com version of the files (it includes a `CNAME` file and the CV and portfolio with cooperguo.com links).
+- DNS stays at Porkbun as set up: four A records for `cooperguo.com` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a CNAME `www` → `guo7501.github.io`. Keep the domain verified under GitHub account Settings → Pages.
 
 ## Update content
 Everything is in `index.html`. Publications, teaching, and projects are ordinary HTML you can edit in place. Keep images in `assets/` as JPG or WebP, around 1600 px wide.
