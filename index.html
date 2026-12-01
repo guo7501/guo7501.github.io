@@ -630,6 +630,84 @@ h3{margin:0 0 10px;font-stretch:112%;font-weight:600;font-size:22px;line-height:
 .tpc-btn:hover em{background:color-mix(in srgb,var(--paper) 18%,transparent)}
 @media (max-width:720px){.tport-card{grid-template-columns:auto 1fr;padding:20px}.tpc-btn{grid-column:1 / -1;justify-self:start}}
 @media (max-width:420px){.tport-card{grid-template-columns:1fr}.tpc-ico{width:46px;height:46px}}
+
+/* Floating GitHub release dock */
+.gh-dock{position:fixed;z-index:40;left:20px;top:128px;display:flex;align-items:flex-start;gap:14px;pointer-events:none}
+.gd-btn{position:relative;pointer-events:auto;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;color:var(--ink);text-decoration:none;
+  background:color-mix(in srgb,var(--paper) 72%,transparent);border:1px solid var(--rule);
+  -webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);
+  box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 28px -14px rgba(21,33,59,.45);transition:transform .25s,box-shadow .25s,background .25s}
+.gd-new-tag{position:absolute;top:-7px;right:-9px;font:800 9px/1 "Archivo",system-ui,sans-serif;font-style:normal;letter-spacing:.06em;color:#fff;background:var(--green);padding:3px 5px;border-radius:999px;box-shadow:0 0 0 2px var(--paper)}
+.gd-card{position:relative;pointer-events:auto;display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;width:340px;padding:14px 18px 14px 14px;border-radius:18px;
+  color:var(--ink);text-decoration:none;background:color-mix(in srgb,#fff 88%,var(--paper));border:1px solid var(--rule);
+  box-shadow:0 1px 2px rgba(21,33,59,.06),0 18px 40px -20px rgba(21,33,59,.5);
+  opacity:0;visibility:hidden;transform:translateX(-8px) scale(.98);transform-origin:left center;transition:opacity .2s,transform .25s,visibility 0s .25s}
+.gd-card img{width:64px;height:92px;object-fit:cover;object-position:center 42%;border-radius:9px;display:block}
+.gd-body{display:grid;gap:2px;min-width:0}
+.gd-eye{display:flex;align-items:center;gap:6px;margin-bottom:2px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--soft)}
+.gd-new{font-size:10.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--green);padding:3px 7px;border-radius:999px}
+.gd-mk{margin-left:1px;color:var(--soft)}
+.gd-t{font-size:17px;font-weight:650;font-stretch:106%;line-height:1.2;letter-spacing:-.005em}
+.gd-s{font-size:13px;font-weight:600;color:var(--soft)}
+.gd-d{font-size:12.5px;line-height:1.4;margin-top:2px}
+.gd-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:6px}
+.gd-go{font-size:13.5px;font-weight:600;color:var(--link)}
+.gd-meta{font-size:12px;color:var(--soft)}
+@media (hover:hover){
+  /* With a mouse the card opens only from the icon. Once open, the pointer can move into the card
+     (a short fade and an invisible bridge cover the gap) and click its link. The empty area around
+     the icon never opens the card, because the dock itself ignores the pointer and a hidden card cannot be hovered. */
+  .gd-card::before{content:"";position:absolute;right:100%;top:0;width:18px;height:100%}
+  .gd-btn:hover,.gd-btn:focus-visible,.gh-dock:has(.gd-card:hover) .gd-btn{transform:scale(1.06);background:var(--paper);box-shadow:0 1px 2px rgba(0,0,0,.06),0 14px 32px -14px rgba(21,33,59,.55)}
+  .gd-btn:hover + .gd-card,.gd-btn:focus-visible + .gd-card,.gd-card:hover{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .25s,visibility 0s}
+  .gd-card:hover .gd-go{text-decoration:underline}
+}
+.gh-dock.open .gd-card{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .25s,visibility 0s}
+.gh-dock.open .gd-btn{background:var(--paper)}
+.gd-btn:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+@media (prefers-color-scheme:dark){.gd-card{background:color-mix(in srgb,#fff 7%,var(--paper))}}
+@media (max-width:1279px){
+  .gh-dock{left:10px;top:124px;gap:12px}
+  .gd-btn{width:44px;height:44px;border-radius:14px}
+  .gd-mark{width:21px;height:21px}
+}
+@media (max-width:720px){
+  .gh-dock{left:8px;top:100px;flex-direction:column;align-items:flex-start;gap:10px}
+  .gd-btn{width:40px;height:40px;border-radius:13px}
+  .gd-mark{width:19px;height:19px}
+  .gd-new-tag{font-size:8px;top:-6px;right:-11px;padding:2px 4px}
+  .gd-card{width:min(340px,calc(100vw - 16px));transform:translateY(-6px) scale(.98);transform-origin:top left}
+}
+@media print{.gh-dock{display:none}}
+
+/* LinkedIn-style #OPENTOWORK frame on the avatar */
+.av-fun{position:relative;flex:none;display:block;padding:0;margin:0;border:0;background:none;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.av-fun .avatar{width:76px;height:76px;transition:transform .3s ease}
+.av-fun:hover .avatar{transform:scale(1.03)}
+.av-fun:focus-visible{outline:2px solid var(--link);outline-offset:4px}
+.av-fun.boing .avatar{animation:av-boing .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes av-boing{0%{transform:scale(1)}35%{transform:scale(.93)}70%{transform:scale(1.05)}100%{transform:scale(1)}}
+.otw{position:absolute;inset:4.5px;border-radius:50%;pointer-events:none;transition:scale .3s ease}
+.av-fun:hover .otw{scale:1.03}
+.otw-band{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(63,138,58,0) 0deg 95deg,rgba(63,138,58,.85) 140deg,#3F8A3A 165deg,#479840 210deg,#3F8A3A 255deg,rgba(63,138,58,.85) 285deg,rgba(63,138,58,0) 325deg 360deg);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8.5px));mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8.5px))}
+.otw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.otw text{font:700 9.4px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;fill:#fff}
+.fx-bit{position:fixed;z-index:1200;left:0;top:0;width:0;height:0;pointer-events:none;will-change:transform,opacity}
+.fx-bit>*{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
+.fx-bit svg{display:block;filter:drop-shadow(0 2px 3px rgba(21,33,59,.25))}
+.fx-chip{white-space:nowrap;font:700 11.5px/1 "Archivo",system-ui,sans-serif;font-stretch:104%;letter-spacing:.01em;color:#fff;padding:5px 9px;border-radius:999px;box-shadow:0 4px 12px -4px rgba(21,33,59,.45)}
+@media (prefers-color-scheme:dark){.fx-bit svg{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.55)) drop-shadow(0 2px 3px rgba(0,0,0,.35))}}
+.fx-xp{display:inline-block;white-space:nowrap;font:800 12.5px/1 "Archivo",system-ui,sans-serif;font-stretch:108%;letter-spacing:.04em;color:#FFD166;background:#15213B;padding:6px 10px;border-radius:999px;box-shadow:0 6px 16px -6px rgba(21,33,59,.6);transform-origin:center}
+.fx-xp b{color:#fff;font-weight:800;margin-left:3px}
+.fx-ring{display:block;width:84px;height:84px;border-radius:50%;border:3px solid #F2C230;box-shadow:0 0 18px 4px rgba(242,194,48,.55),inset 0 0 12px rgba(242,194,48,.5)}
+.fx-level{display:inline-block;white-space:nowrap;font:900 15px/1 "Archivo",system-ui,sans-serif;font-stretch:118%;letter-spacing:.06em;color:#fff;padding:7px 12px;border-radius:10px;
+  background:linear-gradient(180deg,#F7C948,#E3A008);text-shadow:0 1px 0 rgba(120,70,0,.5);box-shadow:0 8px 20px -8px rgba(180,120,0,.8),inset 0 1px 0 rgba(255,255,255,.5)}
+.fx-level small{font-size:11px;font-weight:800;letter-spacing:.03em;opacity:.95;margin-left:4px}
+@media (prefers-color-scheme:dark){.fx-xp{background:#F6F7FA;color:#B7791F}.fx-xp b{color:#15213B}}
+@media (max-width:720px){.av-fun .avatar{width:64px;height:64px}.otw-band{-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 7.5px),#000 calc(100% - 7px));mask:radial-gradient(closest-side,transparent calc(100% - 7.5px),#000 calc(100% - 7px))}}
+@media (prefers-reduced-motion:reduce){.av-fun:hover .avatar,.av-fun:hover .otw{transform:none;scale:none}.av-fun.boing .avatar{animation:none}}
 </style>
 </head>
 <body>
@@ -674,7 +752,10 @@ h3{margin:0 0 10px;font-stretch:112%;font-weight:600;font-size:22px;line-height:
   <div class="hero-inner">
     <div class="hero-text">
       <div class="who">
-        <div class="avatar"><img src="assets/zipeng-guo.jpg" alt="Portrait of Zipeng (Cooper) Guo" width="720" height="900"></div>
+        <button class="av-fun" type="button" aria-label="Open to work. Click to celebrate">
+          <div class="avatar"><img src="assets/zipeng-guo.jpg" alt="Portrait of Zipeng (Cooper) Guo" width="720" height="900"></div>
+          <span class="otw" aria-hidden="true"><span class="otw-band"></span><svg viewBox="0 0 100 100"><defs><path id="otwPath" d="M16.98,16.98 A46.7,46.7 0 1 0 96.52,54.07"/></defs><text><textPath href="#otwPath" startOffset="50%" text-anchor="middle">#OPENTOWORK</textPath></text></svg></span>
+        </button>
         <div>
           <h1 class="name">Zipeng (Cooper) Guo</h1>
           <p class="cred">MLA, Ph.D. Candidate, Texas A&amp;M University</p>
@@ -1257,6 +1338,165 @@ const PROJ = (() => {
       status.textContent = 'Press Ctrl+C (or ⌘C) to copy the selected address.';
     }
   }));
+})();
+</script>
+
+<!-- Floating GitHub release dock (left edge). Hover or focus the button to open the release card. -->
+<div class="gh-dock">
+  <a class="gd-btn" href="https://github.com/guo7501/cityscape-illustration-skill" target="_blank" rel="noopener" aria-controls="ghCard" aria-label="New, released on GitHub: Cityscape Illustration Skill"><svg class="gd-mark" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><i class="gd-new-tag" aria-hidden="true">NEW</i></a>
+  <a class="gd-card" id="ghCard" href="https://github.com/guo7501/cityscape-illustration-skill" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <img src="assets/oss-cityscape.webp" alt="" width="240" height="360" loading="lazy">
+    <span class="gd-body">
+      <span class="gd-eye"><span class="gd-new">New</span>Released on GitHub</span>
+      <span class="gd-t">Cityscape Illustration Skill</span>
+      <span class="gd-s">Two inks. Real landmarks. No clones.</span>
+      <span class="gd-d">An AI-assistant skill for original city and campus souvenir posters.</span>
+      <span class="gd-links"><span class="gd-go">View on GitHub ›</span><span class="gd-meta">MIT · Python</span></span>
+    </span>
+  </a>
+</div>
+
+<script>
+/* GitHub dock on touch screens: first tap opens the card, tapping anywhere else closes it. */
+(function () {
+  var dock = document.querySelector('.gh-dock'); if (!dock) return;
+  var btn = dock.querySelector('.gd-btn'), card = dock.querySelector('.gd-card');
+  var touch = window.matchMedia('(hover: none)');
+  function set(open) {
+    dock.classList.toggle('open', open);
+    if (touch.matches) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    card.setAttribute('aria-hidden', open ? 'false' : 'true');
+    card.tabIndex = open ? 0 : -1;
+  }
+  btn.addEventListener('click', function (e) {
+    if (!touch.matches) return;            /* mouse: the button opens GitHub; hover shows the card */
+    e.preventDefault(); set(!dock.classList.contains('open'));
+  });
+  document.addEventListener('click', function (e) {
+    if (dock.classList.contains('open') && !dock.contains(e.target)) set(false);
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  if (touch.addEventListener) touch.addEventListener('change', function () { set(false); btn.removeAttribute('aria-expanded'); });
+})();
+</script>
+
+<script>
+/* #OPENTOWORK frame: spins only while hovered, eases back upright on leave; click throws petals. */
+(function () {
+  var btn = document.querySelector('.av-fun'); if (!btn) return;
+  var ring = btn.querySelector('.otw'), still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var angle = 0, vel = 0, target = 0, hovering = false, raf = 0, last = 0;
+  function tick(t) {
+    var dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+    vel += (target - vel) * Math.min(1, dt * 3.5);
+    angle += vel * dt;
+    var done = false;
+    if (!hovering && vel < 60) {                      /* settle on the next full turn */
+      var goal = Math.ceil(angle / 360 - 1e-6) * 360;
+      angle += (goal - angle) * Math.min(1, dt * 4); vel *= .9;
+      if (goal - angle < .4) { angle = 0; vel = 0; done = true; }
+    }
+    ring.style.transform = 'rotate(' + angle + 'deg)';
+    if (done) { raf = 0; last = 0; return; }
+    raf = requestAnimationFrame(tick);
+  }
+  function run() { if (!raf && !still.matches) { last = 0; raf = requestAnimationFrame(tick); } }
+  btn.addEventListener('mouseenter', function () { hovering = true; target = 220; run(); });
+  btn.addEventListener('mouseleave', function () { hovering = false; target = 0; run(); });
+  /* Academic confetti: small icons (published paper, cap, journal, citation, chart, pin, tree, trophy, coffee, idea, sparkle) and a few word chips. */
+  var ICON = {
+    paper: '<svg viewBox="0 0 24 24"><rect x="4.5" y="2.5" width="13" height="17" rx="2" fill="#fff" stroke="#15213B" stroke-width="1.5"/><path d="M7.5 7h7M7.5 10h7M7.5 13h4" stroke="#9AA6BD" stroke-width="1.4" stroke-linecap="round"/><circle cx="17.5" cy="17.5" r="4.6" fill="#2E9E5B"/><path d="M15.5 17.6l1.4 1.4 2.5-2.7" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    cap: '<svg viewBox="0 0 24 24"><path d="M12 4.5 1.8 9.6 12 14.7l10.2-5.1z" fill="#15213B"/><path d="M6 11.8v4c0 1.5 2.7 3.2 6 3.2s6-1.7 6-3.2v-4l-6 3z" fill="#34466E"/><path d="M21 9.8v5" stroke="#E3A008" stroke-width="1.6" stroke-linecap="round"/><circle cx="21" cy="15.6" r="1.4" fill="#E3A008"/></svg>',
+    journal: '<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19.5v15H6.5A2.5 2.5 0 0 0 4 20.5z" fill="#2F7FD8"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18h13v3h-13A2.5 2.5 0 0 1 4 20.5z" fill="#fff" stroke="#2F7FD8" stroke-width="1.2"/><path d="M8 7.5h8M8 10.5h5.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    cite: '<svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14.5" rx="4" fill="#E5484D"/><path d="M7 17l-.8 4.2 4.8-4.2" fill="#E5484D"/><path d="M8.2 13.2c-1.5 0-2.2-1.1-2.2-2.4 0-2.2 1.3-3.6 3.2-3.9l.3 1c-.9.3-1.4.9-1.5 1.7 1 0 1.7.7 1.7 1.7 0 1.1-.7 1.9-1.5 1.9zm6.3 0c-1.5 0-2.2-1.1-2.2-2.4 0-2.2 1.3-3.6 3.2-3.9l.3 1c-.9.3-1.4.9-1.5 1.7 1 0 1.7.7 1.7 1.7 0 1.1-.7 1.9-1.5 1.9z" fill="#fff"/></svg>',
+    chart: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4.5" fill="#fff" stroke="#15213B" stroke-width="1.4"/><rect x="6.8" y="12" width="2.7" height="5" rx="1" fill="#43B36A"/><rect x="10.65" y="9" width="2.7" height="8" rx="1" fill="#2F7FD8"/><rect x="14.5" y="6.5" width="2.7" height="10.5" rx="1" fill="#E3A008"/></svg>',
+    pin: '<svg viewBox="0 0 24 24"><path d="M12 22s-7-6-7-11.5a7 7 0 1 1 14 0C19 16 12 22 12 22z" fill="#E5484D"/><circle cx="12" cy="10.5" r="2.7" fill="#fff"/></svg>',
+    tree: '<svg viewBox="0 0 24 24"><rect x="11" y="13" width="2.2" height="8.5" rx="1" fill="#8B5E3C"/><circle cx="12" cy="8.5" r="6.5" fill="#2E9E5B"/><circle cx="8.6" cy="11" r="4" fill="#43B36A"/><circle cx="15.6" cy="11.2" r="3.6" fill="#3AA35A"/></svg>',
+    trophy: '<svg viewBox="0 0 24 24"><path d="M7 5H4v1.6A3.6 3.6 0 0 0 7.6 10.2M17 5h3v1.6a3.6 3.6 0 0 1-3.6 3.6" fill="none" stroke="#E3A008" stroke-width="1.7"/><path d="M7 3h10v5.2a5 5 0 0 1-10 0z" fill="#F2C230"/><rect x="11" y="12.8" width="2" height="3.8" fill="#C98A06"/><rect x="7.5" y="16.6" width="9" height="3.6" rx="1.2" fill="#15213B"/></svg>',
+    coffee: '<svg viewBox="0 0 24 24"><path d="M8.2 2.8c0 1.5 1.5 1.5 1.5 3M11.8 2.8c0 1.5 1.5 1.5 1.5 3" stroke="#9AA6BD" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M16 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16" fill="none" stroke="#8B5E3C" stroke-width="1.7"/><path d="M4.5 8h12v6.8a5.2 5.2 0 0 1-5.2 5.2h-1.6a5.2 5.2 0 0 1-5.2-5.2z" fill="#A9714B"/><path d="M4.5 8h12v2H4.5z" fill="#C8936B"/></svg>',
+    idea: '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" fill="#FFD166"/><path d="M10 17v-3.5l2-2 2 2V17" fill="none" stroke="#E3A008" stroke-width="1.2"/><rect x="8.5" y="18" width="7" height="2" rx="1" fill="#9AA6BD"/><rect x="9.6" y="20.8" width="4.8" height="1.6" rx=".8" fill="#9AA6BD"/></svg>',
+    spark: '<svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#F49AC1"/></svg>'
+  };
+  /* Reward: icons and word chips scatter upward like confetti and hang in the air, then get pulled back
+     into the avatar in a random order, each on its own curve and speed. Every piece adds XP; a gold ring
+     and a LEVEL UP badge close it. */
+  var PIECES = ['paper', 'cap', 'journal', 'cite', 'chart', 'pin', 'tree', 'trophy', 'coffee', 'idea', 'spark',
+                'paper', 'pin', 'tree', 'cite', 'spark', 'cap',
+                'chip:Accepted!:#2E9E5B', 'chip:+1 citation:#2F7FD8', 'chip:p < .05:#8E5BC4'];
+  var busy = false, avatar = btn.querySelector('.avatar');
+  function fixed(html, cls, x, y) {
+    var el = document.createElement('span'); el.className = 'fx-bit' + (cls ? ' ' + cls : '');
+    el.innerHTML = html; el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    document.body.appendChild(el); return el;
+  }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function reward() {
+    if (busy) return; busy = true;
+    var r = btn.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var W = window.innerWidth, xp = 0, landed = 0, total = PIECES.length;
+    var mx = Math.min(cx + 58, W - 60), my = cy - 46;
+    var meter = fixed('<span class="fx-xp">XP <b>+0</b></span>', 'fx-ui', mx, my);
+    var mb = meter.querySelector('b');
+    meter.animate([{ opacity: 0, transform: 'translate(' + mx + 'px,' + (my + 10) + 'px) scale(.6)' },
+                   { opacity: 1, transform: 'translate(' + mx + 'px,' + my + 'px) scale(1)' }],
+                  { duration: 260, easing: 'cubic-bezier(.3,1.6,.5,1)', fill: 'forwards' });
+    PIECES.forEach(function (k, i) {
+      var chip = k.indexOf('chip:') === 0, el;
+      if (chip) { var p = k.split(':'); el = fixed('<span class="fx-chip" style="background:' + p[2] + '">' + p[1] + '</span>', '', cx, cy); }
+      else { var sz = rnd(24, 32); el = fixed(ICON[k].replace('<svg ', '<svg width="' + sz + '" height="' + sz + '" '), '', cx, cy); }
+      /* scatter: the same upward fan and spin as the confetti, but the pieces stop and hang instead of falling */
+      var ang = -Math.PI / 2 + (Math.random() - .5) * Math.PI * (chip ? .9 : 1.5), v = rnd(chip ? 110 : 90, chip ? 200 : 230);
+      var dx = Math.cos(ang) * v, dy = Math.sin(ang) * v, sway = rnd(-25, 25), drift = rnd(14, 34);
+      var rot = chip ? rnd(-15, 15) : rnd(-210, 210);
+      var m = chip ? 60 : 24;                                  /* keep every piece fully on screen */
+      var px = Math.max(m, Math.min(W - m, cx + dx * .8)), py = Math.max(70, cy + dy * .8);
+      var hx = Math.max(m, Math.min(W - m, cx + dx + sway)), hy = Math.max(76, cy + dy + drift);
+      var out = el.animate([
+        { transform: 'translate(' + cx + 'px,' + cy + 'px) scale(.2) rotate(0deg)', opacity: 0 },
+        { transform: 'translate(' + px + 'px,' + py + 'px) scale(1) rotate(' + rot * .55 + 'deg)', opacity: 1, offset: .45 },
+        { transform: 'translate(' + hx + 'px,' + hy + 'px) scale(1) rotate(' + rot + 'deg)', opacity: 1 }
+      ], { duration: rnd(650, 850), delay: i * 10, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'both' });
+      out.onfinish = function () {
+        /* pull back in: random wait, speed and curve for each piece */
+        setTimeout(function () {
+          var ex = cx - hx, ey = cy - hy, len = Math.sqrt(ex * ex + ey * ey) || 1, bend = rnd(-1, 1) * rnd(30, 80);
+          var qx = hx + ex * .45 - ey / len * bend, qy = hy + ey * .45 + ex / len * bend;
+          var back = el.animate([
+            { transform: 'translate(' + hx + 'px,' + hy + 'px) scale(1) rotate(' + rot + 'deg)', opacity: 1 },
+            { transform: 'translate(' + qx + 'px,' + qy + 'px) scale(.85) rotate(' + rot * .4 + 'deg)', opacity: 1, offset: .55 },
+            { transform: 'translate(' + cx + 'px,' + cy + 'px) scale(.25) rotate(0deg)', opacity: .7 }
+          ], { duration: rnd(380, 720), easing: 'cubic-bezier(.55,0,.85,.45)', fill: 'forwards' });
+          back.onfinish = function () {
+            el.remove(); landed++; xp += 10; mb.textContent = '+' + xp;
+            avatar.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 160, easing: 'ease-out' });
+            meter.firstChild.animate([{ transform: 'translate(-50%,-50%) scale(1.2)' }, { transform: 'translate(-50%,-50%) scale(1)' }], { duration: 160 });
+            vel += 60; run();
+            if (landed === total) finish();
+          };
+        }, rnd(120, 1100));
+      };
+    });
+    function finish() {
+      var ring = fixed('<span class="fx-ring"></span>', '', cx, cy);
+      ring.firstChild.animate([{ transform: 'translate(-50%,-50%) scale(.9)', opacity: .95 }, { transform: 'translate(-50%,-50%) scale(2.3)', opacity: 0 }],
+                              { duration: 700, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' }).onfinish = function () { ring.remove(); };
+      meter.animate([{ opacity: 1, transform: 'translate(' + mx + 'px,' + my + 'px) scale(1)' }, { opacity: 0, transform: 'translate(' + mx + 'px,' + my + 'px) scale(.7)' }],
+                    { duration: 160, fill: 'forwards' }).onfinish = function () { meter.remove(); };
+      var lv = fixed('<span class="fx-level">LEVEL UP! <small>+' + xp + ' XP</small></span>', 'fx-ui', mx, my);
+      lv.animate([
+        { transform: 'translate(' + mx + 'px,' + my + 'px) scale(.4)', opacity: 0 },
+        { transform: 'translate(' + mx + 'px,' + (my - 6) + 'px) scale(1.12)', opacity: 1, offset: .2 },
+        { transform: 'translate(' + mx + 'px,' + (my - 6) + 'px) scale(1)', opacity: 1, offset: .78 },
+        { transform: 'translate(' + mx + 'px,' + (my - 22) + 'px) scale(1)', opacity: 0 }
+      ], { duration: 1700, easing: 'ease-out', fill: 'forwards' }).onfinish = function () { lv.remove(); busy = false; };
+      vel += 400; run();
+    }
+  }
+  btn.addEventListener('click', function () {
+    btn.classList.remove('boing'); void btn.offsetWidth; btn.classList.add('boing');
+    if (still.matches) return;
+    vel += 520; run(); reward();
+  });
 })();
 </script>
 </body>

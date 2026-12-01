@@ -2,10 +2,10 @@
 
 Personal academic website of Zipeng (Cooper) Guo. Plain HTML, no build step. Live at https://guo7501.github.io.
 
-## Custom domain (paused)
-- The site is served at https://guo7501.github.io for now. The custom domain cooperguo.com was registered on Nov 15, 2026 and is paused because some campus networks block domains registered within the last month.
-- Plan: switch to cooperguo.com after mid-December 2026. Steps: Repo Settings → Pages → Custom domain → `cooperguo.com` → Save, wait for the certificate, tick Enforce HTTPS, then upload the cooperguo.com version of the files (it includes a `CNAME` file and the CV and portfolio with cooperguo.com links).
-- DNS stays at Porkbun as set up: four A records for `cooperguo.com` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a CNAME `www` → `guo7501.github.io`. Keep the domain verified under GitHub account Settings → Pages.
+## Domain
+- The site lives at https://guo7501.github.io. The repository has no custom domain, so nothing redirects away from github.io, which campus networks do not block.
+- cooperguo.com (registered at Porkbun on Nov 15, 2026) forwards to https://guo7501.github.io with Porkbun URL forwarding: temporary (302) redirect, path included, wildcard on so www.cooperguo.com forwards too. Keep the TXT record `_github-pages-challenge-guo7501` and the email (MX) records, and keep the domain verified under GitHub account Settings → Pages.
+- To make cooperguo.com the main address later: remove the Porkbun URL forward; add four A records for `cooperguo.com` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a CNAME `www` → `guo7501.github.io`; in Repo Settings → Pages set Custom domain to `cooperguo.com`, wait for the certificate and tick Enforce HTTPS; then upload the cooperguo.com version of the files (it has a `CNAME` file and the CV and portfolio with cooperguo.com links). After that, guo7501.github.io redirects to cooperguo.com.
 
 ## Update content
 Everything is in `index.html`. Publications, teaching, and projects are ordinary HTML you can edit in place. Keep images in `assets/` as JPG or WebP, around 1600 px wide.
@@ -30,6 +30,18 @@ The steps 1–5 are written onto the workflow image (`assets/featuring-workflow.
 
 ## New-paper bar
 The thin bar above the navigation is the `<a class="ribbon">` element near the top of `index.html`. To announce a different paper, change its title, journal, and link. Delete the element to remove the bar.
+
+## #OPENTOWORK avatar frame
+The avatar in the hero is a `<button class="av-fun">` with a LinkedIn-style green "#OPENTOWORK" band over the lower edge of the photo (styles under "LinkedIn-style #OPENTOWORK frame", script "#OPENTOWORK frame" near the end of `index.html`). The frame is still until the pointer is on the avatar, spins while hovered, and eases back upright when the pointer leaves. Clicking or tapping the avatar plays a game-style reward: small academic icons (a published paper, graduation cap, journal, citation bubble, chart, map pin, tree, trophy, coffee, light bulb, sparkle) and three word chips ("Accepted!", "+1 citation", "p < .05") scatter upward like confetti and hang in the air, then get pulled back into the avatar in a random order, each on its own curve and speed. Each piece adds 10 XP to a counter, and a gold ring with a "LEVEL UP! +200 XP" badge closes it. To change the icons, chips or wording, edit `ICON` and `PIECES` in the "#OPENTOWORK frame" script. Visitors who ask for reduced motion see no spinning or petals.
+- To change the words, edit `#OPENTOWORK` inside the `<textPath>`.
+- To remove the frame and the petals, replace the whole `av-fun` button with the plain `<div class="avatar">…</div>` and delete the two blocks above.
+
+## GitHub button
+The floating GitHub button on the left edge is the `<div class="gh-dock">` block at the end of `index.html` (styles under "Floating GitHub release dock"). It sits in the upper-left margin below the navigation bar. With a mouse, a small card about the latest release opens only when the pointer is on the icon; the pointer can then move into the card and click it, and the card closes when the pointer leaves both. The empty area around the icon never opens it. Clicking the icon also opens GitHub. On phones and tablets, the first tap opens the card (below the button on phones) and a tap anywhere else closes it; tapping the card opens GitHub.
+- To feature a different repository, change the two `href` links, the `aria-label`, and the name, tagline and one-line description in the card.
+- The card image is `assets/oss-cityscape.webp` (240 × 360 px). Replace it using the same file name.
+- To drop the "NEW" labels, delete `<i class="gd-new-tag" …>NEW</i>` on the button and `<span class="gd-new">New</span>` in the card.
+- To remove the button, delete the whole `gh-dock` block.
 
 ## Icons
 `favicon.svg`, `favicon-32.png`, and `apple-touch-icon.png` (home-screen icon on phones) sit next to `index.html`.
