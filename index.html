@@ -718,7 +718,7 @@ h3{margin:0 0 10px;font-stretch:112%;font-weight:600;font-size:22px;line-height:
 .fv-cap{margin:10px 2px 0;font-size:12.5px;line-height:1.4;color:var(--soft)}
 
 .fside .fart{aspect-ratio:auto;overflow:visible;background:none;box-shadow:none;--ink:inherit;--soft:inherit;color:inherit;
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"pic vid" "steps steps";column-gap:18px;row-gap:30px;align-items:start}
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"vid pic" "steps steps";column-gap:18px;row-gap:30px;align-items:start}
 .fside .fpic{grid-area:pic;position:relative;inset:auto;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--rule)}
 .fside .fpins{grid-area:pic;position:relative;inset:auto;align-self:stretch;pointer-events:none}
 .fside .fpin{display:grid}
@@ -740,13 +740,13 @@ h3{margin:0 0 10px;font-stretch:112%;font-weight:600;font-size:22px;line-height:
   .fside .fs .ftag{font-size:13px}
   .fside .fs[style*="E3A008"] .ftag{filter:brightness(.62)}
 }
-/* portrait screens (phones, upright tablets) and very narrow cards: diagram on top, animation under it */
+/* portrait screens (phones, upright tablets) and very narrow cards: animation on top, diagram under it */
 @media (orientation: portrait){
-  .fside .fart{grid-template-columns:minmax(0,1fr);grid-template-areas:"pic" "vid" "steps";row-gap:14px}
+  .fside .fart{grid-template-columns:minmax(0,1fr);grid-template-areas:"vid" "pic" "steps";row-gap:14px}
   .fside .fsteps{margin-top:14px}
 }
 @container fplate (max-width: 560px){
-  .fside .fart{grid-template-columns:minmax(0,1fr);grid-template-areas:"pic" "vid" "steps";row-gap:14px}
+  .fside .fart{grid-template-columns:minmax(0,1fr);grid-template-areas:"vid" "pic" "steps";row-gap:14px}
   .fside .fsteps{margin-top:14px}
 }
 @media (prefers-color-scheme:dark){.fside .fs .ftag,.fside .fs[style*="E3A008"] .ftag{filter:none}}
