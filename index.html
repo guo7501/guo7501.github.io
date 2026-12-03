@@ -710,6 +710,46 @@ h3{margin:0 0 10px;font-stretch:112%;font-weight:600;font-size:22px;line-height:
 @media (prefers-color-scheme:dark){.fx-xp{background:#F6F7FA;color:#B7791F}.fx-xp b{color:#15213B}}
 @media (max-width:720px){.av-fun .avatar{width:64px;height:64px}.otw-band{-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 7.5px),#000 calc(100% - 7px));mask:radial-gradient(closest-side,transparent calc(100% - 7.5px),#000 calc(100% - 7px))}}
 @media (prefers-reduced-motion:reduce){.av-fun:hover .avatar,.av-fun:hover .otw{transform:none;scale:none}.av-fun.boing .avatar{animation:none}}
+
+/* Featuring animation: beside the diagram, loops on its own */
+.fvid{margin:0}
+.fv{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:#E9E2D2;
+  box-shadow:0 0 0 1px var(--rule),0 18px 40px -30px rgba(21,33,59,.55);pointer-events:none}
+.fv-cap{margin:10px 2px 0;font-size:12.5px;line-height:1.4;color:var(--soft)}
+
+.fside .fart{aspect-ratio:auto;overflow:visible;background:none;box-shadow:none;--ink:inherit;--soft:inherit;color:inherit;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"pic vid" "steps steps";column-gap:18px;row-gap:30px;align-items:start}
+.fside .fpic{grid-area:pic;position:relative;inset:auto;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--rule)}
+.fside .fpins{grid-area:pic;position:relative;inset:auto;align-self:stretch;pointer-events:none}
+.fside .fpin{display:grid}
+.fside .fvid{grid-area:vid}
+.fside .fv{aspect-ratio:1586/992}
+.fside .fsteps{grid-area:steps;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;color:var(--ink);
+  padding-top:24px;border-top:1px solid var(--rule)}
+.fside .fs{position:static;width:auto!important;display:block}
+.fside .fs h4{font-size:16px;color:var(--ink)}
+.fside .fs .fn{width:26px;height:26px;font-size:13px}
+.fside .fs p{font-size:14px;color:var(--ink)}
+.fside .fs .ftag{font-size:12.5px}
+@container fplate (max-width: 860px){
+  .fside .fsteps{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:0;border-top:0}
+  .fside .fs{display:grid;grid-template-columns:30px 1fr;column-gap:12px}
+  .fside .fs h4{font-size:17px}
+  .fside .fs .fn{width:30px;height:30px;font-size:14px}
+  .fside .fs p{font-size:15px}
+  .fside .fs .ftag{font-size:13px}
+  .fside .fs[style*="E3A008"] .ftag{filter:brightness(.62)}
+}
+/* portrait screens (phones, upright tablets) and very narrow cards: diagram on top, animation under it */
+@media (orientation: portrait){
+  .fside .fart{grid-template-columns:minmax(0,1fr);grid-template-areas:"pic" "vid" "steps";row-gap:14px}
+  .fside .fsteps{margin-top:14px}
+}
+@container fplate (max-width: 560px){
+  .fside .fart{grid-template-columns:minmax(0,1fr);grid-template-areas:"pic" "vid" "steps";row-gap:14px}
+  .fside .fsteps{margin-top:14px}
+}
+@media (prefers-color-scheme:dark){.fside .fs .ftag,.fside .fs[style*="E3A008"] .ftag{filter:none}}
 </style>
 </head>
 <body>
@@ -798,11 +838,12 @@ h3{margin:0 0 10px;font-stretch:112%;font-weight:600;font-size:22px;line-height:
         <h3 class="ftitle" id="feat-title">From Park Visitation Data to Landscape Design and Education</h3>
         <p class="flead">How I turn evidence about how people use parks into designs, and into tools that help communities plan, build, and maintain them.</p>
       </div>
-      <figure class="fplate">
+      <figure class="fplate fside">
         <div class="fart">
           <a class="fpic" href="assets/featuring-workflow.jpg" target="_blank" rel="noopener" aria-label="Open the workflow image at full size"><img src="assets/featuring-workflow.jpg" alt="Workflow illustration in four stages: smartphone mobility data, park visitation and recreational value in Austin, LiDAR-based park and trail design in Harrison County, and a feasibility toolkit used with community members." width="1586" height="992" decoding="async"></a>
           <div class="fpins" aria-hidden="true"><span class="fpin" style="--c:#2F7FD8;left:20.81%;top:22.69%">1</span><span class="fpin" style="--c:#12A594;left:47.92%;top:47.37%">2</span><span class="fpin" style="--c:#2E9E5B;left:62.11%;top:56.45%">3</span><span class="fpin" style="--c:#E3A008;left:85.25%;top:56.45%">4</span><span class="fpin" style="--c:#E5484D;left:74.72%;top:81.15%">5</span></div>
           <ol class="fsteps"><li class="fs" style="--c:#2F7FD8;left:1.64%;top:33.36%;width:16.52%"><h4><span class="fn">1</span>Data</h4><p>Smartphone mobility data shows where park visitors come from, and when.</p><span class="ftag">Advan · 200+ Austin parks</span></li><li class="fs" style="--c:#12A594;left:18.79%;top:47.43%;width:15.76%"><h4><span class="fn">2</span>Analysis</h4><p>Seasonal patterns, the facilities people prefer, and who visits.</p><span class="ftag">Seasons · facilities · demographics</span></li><li class="fs" style="--c:#2E9E5B;left:37.20%;top:61.98%;width:20.81%"><h4><span class="fn">3</span>Design</h4><p>Which design choices make parks more used and more attractive.</p><span class="ftag">Trees · trails · amenities</span></li><li class="fs" style="--c:#E3A008;left:59.58%;top:77.31%;width:18.28%"><h4><span class="fn">4</span>Education</h4><p>A feasibility toolkit and visual tools show what each design option costs to build and maintain.</p><span class="ftag">Cost · maintenance · visuals</span></li><li class="fs" style="--c:#E5484D;left:79.57%;top:77.31%;width:18.92%"><h4><span class="fn">5</span>Community</h4><p>Through Texas A&amp;M AgriLife’s WOW-E program, I use these tools with rural Texas communities to plan parks and trails.</p><span class="ftag">Harrison County · Alto</span></li></ol>
+          <div class="fvid" aria-hidden="true"><video class="fv" src="assets/featuring-loop.mp4" poster="assets/featuring-loop-poster.webp" muted loop playsinline disablepictureinpicture preload="none" width="1280" height="800"></video></div>
         </div>
         <figcaption>Click the image to enlarge</figcaption>
       </figure>
@@ -1499,6 +1540,19 @@ const PROJ = (() => {
     if (still.matches) return;
     vel += 520; run(); reward();
   });
+})();
+</script>
+
+<script>
+/* Featuring animation: loops while on screen; still frame for Reduce Motion. */
+(function () {
+  var v = document.querySelector('.fv'); if (!v) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  v.muted = true;
+  function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  if ('IntersectionObserver' in window)
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting) play(); else v.pause(); }, { rootMargin: '200px 0px' }).observe(v);
+  else play();
 })();
 </script>
 </body>
